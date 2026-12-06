@@ -41,7 +41,7 @@ export function GeneralSettings() {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Switch checked={notifications} onCheckedChange={setNotifications} />
+            <Switch className="glass-switch" checked={notifications} onCheckedChange={setNotifications} />
             <div>
               <div className="text-sm text-black dark:text-white">Notifications</div>
               <div className="text-xs text-gray-500 dark:text-gray-400">Recevoir des notifications d'état</div>

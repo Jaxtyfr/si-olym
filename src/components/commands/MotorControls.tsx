@@ -50,7 +50,7 @@ export function MotorControls({ className }: MotorControlsProps) {
         </h3>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Switch checked={manualMode} onCheckedChange={setManualMode} />
+            <Switch className="glass-switch" checked={manualMode} onCheckedChange={setManualMode} />
             <span className="text-sm text-black dark:text-white">
               {manualMode ? "Mode manuel" : "Mode automatique"}
             </span>

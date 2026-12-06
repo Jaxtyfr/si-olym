@@ -62,25 +62,21 @@ export function SessionConfig({ className }: SessionConfigProps) {
 
         <div className="space-y-2">
           <Label>Corrections</Label>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Switch checked={stretchCorrection} onCheckedChange={setStretchCorrection} />
-                <div>
-                  <div className="text-sm text-black dark:text-white">Correction d'étalement</div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">Compense l'inharmonicité</div>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Switch checked={inauralCorrection} onCheckedChange={setInauralCorrection} />
-                <div>
-                  <div className="text-sm text-black dark:text-white">Correction inharmonique</div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">Ajuste les partiels supérieurs</div>
-                </div>
-              </div>
-            </div>
+          <div className="space-y-5">
+            <label className="app-switch-line">
+              <Switch className="glass-switch" checked={stretchCorrection} onCheckedChange={setStretchCorrection} aria-label="Correction d'étalement" />
+              <span className="app-switch-copy">
+                <span className="text-sm text-black dark:text-white">Correction d'étalement</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">Compense l'inharmonicité</span>
+              </span>
+            </label>
+            <label className="app-switch-line">
+              <Switch className="glass-switch" checked={inauralCorrection} onCheckedChange={setInauralCorrection} aria-label="Correction inharmonique" />
+              <span className="app-switch-copy">
+                <span className="text-sm text-black dark:text-white">Correction inharmonique</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">Ajuste les partiels supérieurs</span>
+              </span>
+            </label>
           </div>
         </div>
       </div>

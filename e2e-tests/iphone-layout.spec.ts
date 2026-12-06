@@ -36,4 +36,18 @@ test("four tabs fit the iPhone 15 app frame without horizontal overflow", async 
     await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
     expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   }
+
+  await page.getByRole("button", { name: "Commandes", exact: true }).click();
+  const stretchSwitch = page.getByRole("switch", { name: "Correction d'étalement" });
+  await expect(stretchSwitch).toHaveAttribute("aria-checked", "true");
+  await expect(stretchSwitch).toHaveCSS("width", "56px");
+  await expect(stretchSwitch).toHaveCSS("height", "32px");
+  expect(await page.locator(".app-switch-line").first().evaluate((element) => element.getBoundingClientRect().height >= 44)).toBe(true);
+  await page.getByText("Compense l'inharmonicité").click();
+  await expect(stretchSwitch).toHaveAttribute("aria-checked", "false");
+
+  const inharmonicSwitch = page.getByRole("switch", { name: "Correction inharmonique" });
+  await expect(inharmonicSwitch).toHaveAttribute("aria-checked", "false");
+  await page.getByText("Ajuste les partiels supérieurs").click();
+  await expect(inharmonicSwitch).toHaveAttribute("aria-checked", "true");
 });

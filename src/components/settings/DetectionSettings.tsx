@@ -31,6 +31,7 @@ export function DetectionSettings() {
           type="number"
           value={fftSize}
           onChange={(e) => setFftSize(e.target.value)}
+          className="h-10"
         />
       </div>
 

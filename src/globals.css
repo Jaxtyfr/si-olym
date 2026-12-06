@@ -88,67 +88,90 @@
     @apply border-border;
   }
 
+  html {
+    touch-action: manipulation;
+  }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* iPhone safe areas */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
   }
 }
 
 /* =========================================
-   LIQUID GLASS — Variables et classes
+   LIQUID GLASS — Apple style
    ========================================= */
 
 @layer base {
   :root {
-    --glass-bg: rgba(255, 255, 255, 0.65);
-    --glass-border: rgba(255, 255, 255, 0.5);
-    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
-    --glass-blur: blur(16px) saturate(180%);
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-dark: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.06);
+    --glass-blur: blur(24px) saturate(160%);
     --glass-text: #000000;
     --glass-text-muted: #86868B;
     --glass-accent: #000000;
+    --glass-highlight: rgba(255, 255, 255, 0.9);
   }
 
   .dark {
-    --glass-bg: rgba(0, 0, 0, 0.65);
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-    --glass-blur: blur(16px) saturate(140%);
+    --glass-bg: rgba(0, 0, 0, 0.72);
+    --glass-bg-dark: rgba(0, 0, 0, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+    --glass-blur: blur(24px) saturate(140%);
     --glass-text: #FFFFFF;
     --glass-text-muted: #A1A1A6;
     --glass-accent: #FFFFFF;
+    --glass-highlight: rgba(255, 255, 255, 0.15);
   }
 }
 
 @layer components {
-  /* Panneau de base style verre dépoli */
+  /* Panneau verre dépoli principal */
   .glass-panel {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    border-radius: 1.5rem;
+    border-radius: 1.75rem;
   }
 
   .glass-card {
-    background: var(--glass-bg);
+    background: var(--glass-bg-dark);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     box-shadow: var(--glass-shadow);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
   }
 
   .glass-nav {
-    background: rgba(var(--background-rgb, 255 255 255), 0.7);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-top: 1px solid var(--glass-border);
-    box-shadow: 0 -4px 24px 0 rgba(0, 0, 0, 0.04);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 -20px 40px -10px rgba(0, 0, 0, 0.04);
   }
 
-  /* Texte Liquid Glass */
+  .dark .glass-nav {
+    background: rgba(0, 0, 0, 0.75);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  /* Texte */
   .glass-text {
     color: var(--glass-text);
   }
@@ -157,41 +180,45 @@
     color: var(--glass-text-muted);
   }
 
-  /* Bouton style verre */
+  /* Bouton verre */
   .glass-btn {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
     -webkit-backdrop-filter: var(--glass-blur);
     border: 1px solid var(--glass-border);
     color: var(--glass-text);
-    transition: all 0.3s ease-out;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .glass-btn:active {
+    transform: scale(0.96);
   }
 
   .glass-btn:hover {
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--glass-highlight);
     border-color: rgba(255, 255, 255, 0.7);
-    transform: translateY(-1px);
   }
 
   .dark .glass-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.25);
   }
 
-  /* Transitions fluides */
+  /* Transitions fluides Apple */
   .transition-smooth {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   /* Entrée décalée */
   .fade-in-up {
-    animation: fadeInUp 0.5s ease-out forwards;
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   @keyframes fadeInUp {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(24px);
     }
     to {
       opacity: 1;
@@ -199,22 +226,36 @@
     }
   }
 
-  /* Staggered children */
-  .stagger-1 { animation-delay: 0.05s; }
-  .stagger-2 { animation-delay: 0.1s; }
-  .stagger-3 { animation-delay: 0.15s; }
-  .stagger-4 { animation-delay: 0.2s; }
-  .stagger-5 { animation-delay: 0.25s; }
-  .stagger-6 { animation-delay: 0.3s; }
+  .stagger-1 { animation-delay: 0.06s; }
+  .stagger-2 { animation-delay: 0.12s; }
+  .stagger-3 { animation-delay: 0.18s; }
+  .stagger-4 { animation-delay: 0.24s; }
+  .stagger-5 { animation-delay: 0.3s; }
+  .stagger-6 { animation-delay: 0.36s; }
+  .stagger-7 { animation-delay: 0.42s; }
 
-  /* Aiguille d'accordage — transition fluide */
+  /* Aiguille — transition spring-like */
   .needle-transition {
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
-  /* Zones de toucher ≥ 44px */
+  /* Zones de toucher iPhone ≥ 44px */
   .touch-target {
-    min-height: 44px;
-    min-width: 44px;
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  /* Glow subtil pour les états actifs */
+  .glass-glow {
+    box-shadow: 0 0 0 1px var(--glass-border), 0 20px 40px -10px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Scrollbar fine */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

@@ -15,7 +15,7 @@ export function AudioSettings() {
       <div className="space-y-2">
         <Label>Périphérique d'entrée</Label>
         <Select value={inputDevice} onValueChange={setInputDevice}>
-          <SelectTrigger className="w-full">
+          <SelectTrigger className="w-full h-10">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -29,7 +29,7 @@ export function AudioSettings() {
       <div className="space-y-2">
         <Label>Taux d'échantillonnage</Label>
         <Select value={sampleRate} onValueChange={setSampleRate}>
-          <SelectTrigger className="w-full">
+          <SelectTrigger className="w-full h-10">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

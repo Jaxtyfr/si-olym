@@ -12,49 +12,73 @@ export function FrequencyWidget({ className }: FrequencyWidgetProps) {
   const formatHz = (hz: number) => hz.toFixed(2);
   const formatDelta = (hz: number) => {
     const sign = hz >= 0 ? "+" : "";
-    return `${sign}${hz.toFixed(2)} Hz`;
+    return `${sign}${hz.toFixed(2)}`;
   };
 
   return (
-    <div className={cn("glass-card space-y-4", className)}>
-      <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
-        <h3 className="text-sm font-semibold text-black dark:text-white">Fréquence mesurée</h3>
-        <span className="text-xs font-mono text-gray-400">en temps réel</span>
+    <div className={cn("glass-card p-6", className)}>
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-sm font-semibold text-black dark:text-white tracking-tight">
+          Fréquence mesurée
+        </h3>
+        <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
+          Temps réel
+        </span>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-1">
-          <span className="text-xs text-gray-500 dark:text-gray-400">Fondamentale théorique</span>
-          <div className="text-xl font-mono font-bold text-black dark:text-white">
-            {tuningData ? formatHz(tuningData.fundamentalTheoretical) : "--"} Hz
+        <div className="space-y-2">
+          <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            Théorique
+          </span>
+          <div className="flex items-baseline gap-1">
+            <span className="text-2xl font-mono font-bold text-black dark:text-white">
+              {tuningData ? formatHz(tuningData.fundamentalTheoretical) : "--"}
+            </span>
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Hz</span>
           </div>
         </div>
-        <div className="space-y-1">
-          <span className="text-xs text-gray-500 dark:text-gray-400">Fondamentale mesurée</span>
-          <div className="text-xl font-mono font-bold text-black dark:text-white">
-            {tuningData ? formatHz(tuningData.fundamentalMeasured) : "--"} Hz
+        <div className="space-y-2">
+          <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            Mesurée
+          </span>
+          <div className="flex items-baseline gap-1">
+            <span className="text-2xl font-mono font-bold text-black dark:text-white">
+              {tuningData ? formatHz(tuningData.fundamentalMeasured) : "--"}
+            </span>
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Hz</span>
           </div>
         </div>
-        <div className="space-y-1">
-          <span className="text-xs text-gray-500 dark:text-gray-400">Écart Hz</span>
+        <div className="space-y-2">
+          <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            Écart Hz
+          </span>
           <div className={cn(
-            "text-xl font-mono font-bold",
+            "flex items-baseline gap-1",
             tuningData && Math.abs(tuningData.deltaHz) < 1
-              ? "text-green-600 dark:text-green-400"
+              ? "text-green-500 dark:text-green-400"
               : "text-black dark:text-white",
           )}>
-            {tuningData ? formatDelta(tuningData.deltaHz) : "--"}
+            <span className="text-2xl font-mono font-bold">
+              {tuningData ? formatDelta(tuningData.deltaHz) : "--"}
+            </span>
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">Hz</span>
           </div>
         </div>
-        <div className="space-y-1">
-          <span className="text-xs text-gray-500 dark:text-gray-400">Écart cents</span>
+        <div className="space-y-2">
+          <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+            Écart cents
+          </span>
           <div className={cn(
-            "text-xl font-mono font-bold",
+            "flex items-baseline gap-1",
             tuningData && Math.abs(tuningData.deltaCents) < 5
-              ? "text-green-600 dark:text-green-400"
+              ? "text-green-500 dark:text-green-400"
               : "text-black dark:text-white",
           )}>
-            {tuningData ? tuningData.deltaCents.toFixed(1) : "--"} ¢
+            <span className="text-2xl font-mono font-bold">
+              {tuningData ? tuningData.deltaCents.toFixed(1) : "--"}
+            </span>
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">¢</span>
           </div>
         </div>
       </div>

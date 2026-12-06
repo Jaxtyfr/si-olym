@@ -36,7 +36,7 @@ export function PianoSearch({ onSelect }: PianoSearchProps) {
           placeholder="Rechercher un piano…"
           value={query}
           onChange={handleSearch}
-          className="pl-10"
+          className="pl-10 h-11"
         />
       </div>
 
@@ -52,7 +52,7 @@ export function PianoSearch({ onSelect }: PianoSearchProps) {
             <button
               key={piano.id}
               onClick={() => onSelect(piano)}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5"
+              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm transition-colors hover:bg-black/5 dark:hover:bg-white/5"
             >
               <div>
                 <div className="font-medium text-black dark:text-white">{piano.name}</div>

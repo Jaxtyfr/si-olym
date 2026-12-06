@@ -55,8 +55,10 @@ export function QuickCommands({ className }: QuickCommandsProps) {
   return (
     <div className={cn("glass-card p-6", className)}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-black dark:text-white">Commandes rapides</h3>
-        <span className="text-xs text-gray-500 dark:text-gray-400">
+        <h3 className="text-sm font-semibold text-black dark:text-white tracking-tight">
+          Commandes rapides
+        </h3>
+        <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
           {activePiano ? activePiano.name : "Aucun piano"}
         </span>
       </div>
@@ -65,37 +67,37 @@ export function QuickCommands({ className }: QuickCommandsProps) {
         <Button
           onClick={handleStart}
           variant="default"
-          className="touch-target h-14"
+          className="touch-target h-16 rounded-2xl"
         >
-          <Play className="h-4 w-4 mr-2" /> Démarrer
+          <Play className="h-5 w-5 mr-2" /> Démarrer
         </Button>
         <Button
           onClick={handlePause}
           variant="outline"
-          className="touch-target h-14"
+          className="touch-target h-16 rounded-2xl"
         >
-          <Pause className="h-4 w-4 mr-2" /> Pause
+          <Pause className="h-5 w-5 mr-2" /> Pause
         </Button>
         <Button
           onClick={handleStop}
           variant="destructive"
-          className="touch-target h-14"
+          className="touch-target h-16 rounded-2xl"
         >
-          <Stop className="h-4 w-4 mr-2" /> Arrêter
+          <Stop className="h-5 w-5 mr-2" /> Arrêter
         </Button>
         <Button
           onClick={handleResume}
           variant="outline"
-          className="touch-target h-14"
+          className="touch-target h-16 rounded-2xl"
         >
-          <FastForward className="h-4 w-4 mr-2" /> Reprendre
+          <FastForward className="h-5 w-5 mr-2" /> Reprendre
         </Button>
         <Button
           onClick={handleNextNote}
           variant="outline"
-          className="touch-target h-14"
+          className="touch-target h-16 rounded-2xl"
         >
-          <FastForward className="h-4 w-4 mr-2" /> Note suivante
+          <FastForward className="h-5 w-5 mr-2" /> Suivant
         </Button>
         <Button
           onClick={() => {
@@ -106,9 +108,9 @@ export function QuickCommands({ className }: QuickCommandsProps) {
             });
           }}
           variant="ghost"
-          className="touch-target h-14"
+          className="touch-target h-16 rounded-2xl"
         >
-          <Mic className="h-4 w-4" />
+          <Mic className="h-5 w-5" />
         </Button>
       </div>
     </div>

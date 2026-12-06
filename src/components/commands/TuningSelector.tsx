@@ -35,9 +35,11 @@ export function TuningSelector({ className }: TuningSelectorProps) {
   return (
     <div className={cn("glass-card p-6", className)}>
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-black dark:text-white mb-3">Choix d'accordage</h3>
+        <h3 className="text-sm font-semibold text-black dark:text-white mb-3 tracking-tight">
+          Choix d'accordage
+        </h3>
         <div className="space-y-3">
-          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-smooth">
             <input
               type="radio"
               checked={tuningType === "standard"}
@@ -49,7 +51,7 @@ export function TuningSelector({ className }: TuningSelectorProps) {
               <div className="text-xs text-gray-500 dark:text-gray-400">Tempérament égal classique</div>
             </div>
           </div>
-          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-smooth">
             <input
               type="radio"
               checked={tuningType === "custom"}
@@ -66,12 +68,12 @@ export function TuningSelector({ className }: TuningSelectorProps) {
                 placeholder="440"
                 value={customFrequency}
                 onChange={(e) => setCustomFrequency(e.target.value)}
-                className="w-20 h-8 text-sm"
+                className="w-20 h-9 text-sm"
               />
               <span className="text-xs text-gray-500">Hz</span>
             </div>
           </div>
-          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-smooth">
             <input
               type="radio"
               checked={tuningType === "historical"}
@@ -87,7 +89,7 @@ export function TuningSelector({ className }: TuningSelectorProps) {
       </div>
 
       <div className="pt-4 border-t border-black/10 dark:border-white/10">
-        <Button onClick={handleApply} className="w-full">
+        <Button onClick={handleApply} className="w-full h-11 rounded-xl">
           Appliquer l'accordage
         </Button>
       </div>

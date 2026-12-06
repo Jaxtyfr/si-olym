@@ -14,7 +14,7 @@ export function GeneralSettings() {
       <div className="space-y-2">
         <Label>Langue</Label>
         <Select value={language} onValueChange={setLanguage}>
-          <SelectTrigger className="w-full">
+          <SelectTrigger className="w-full h-10">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -27,7 +27,7 @@ export function GeneralSettings() {
       <div className="space-y-2">
         <Label>Thème</Label>
         <Select value={theme} onValueChange={setTheme}>
-          <SelectTrigger className="w-full">
+          <SelectTrigger className="w-full h-10">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

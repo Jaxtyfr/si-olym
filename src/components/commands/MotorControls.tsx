@@ -43,7 +43,9 @@ export function MotorControls({ className }: MotorControlsProps) {
   return (
     <div className={cn("glass-card p-6", className)}>
       <div className="mb-6">
-        <h3 className="text-sm font-semibold text-black dark:text-white mb-3">Pilotage moteur</h3>
+        <h3 className="text-sm font-semibold text-black dark:text-white mb-3 tracking-tight">
+          Pilotage moteur
+        </h3>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Switch checked={manualMode} onCheckedChange={setManualMode} />
@@ -52,27 +54,27 @@ export function MotorControls({ className }: MotorControlsProps) {
             </span>
           </div>
           <span className={cn(
-            "text-xs font-medium px-2 py-1 rounded-full",
-            motorState?.isMoving ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400" : "bg-gray-100 dark:bg-gray-800 text-gray-500",
+            "text-xs font-medium px-2.5 py-1 rounded-full",
+            motorState?.isMoving ? "bg-blue-500/10 dark:bg-blue-500/20 text-blue-500 dark:text-blue-400" : "bg-gray-100 dark:bg-gray-800 text-gray-500",
           )}>
             {motorState?.isMoving ? "En mouvement" : "Arrêté"}
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-3">
         <Button
           onClick={handleCCW}
           variant="outline"
           disabled={manualMode}
-          className="touch-target h-14"
+          className="touch-target h-14 rounded-2xl"
         >
           <ArrowLeft className="h-4 w-4 mr-2" /> Anti-horaire
         </Button>
         <Button
           onClick={handleStop}
           variant="destructive"
-          className="touch-target h-14"
+          className="touch-target h-14 rounded-2xl"
         >
           <StopCircle className="h-4 w-4 mr-2" /> Arrêt
         </Button>
@@ -80,7 +82,7 @@ export function MotorControls({ className }: MotorControlsProps) {
           onClick={handleCW}
           variant="outline"
           disabled={manualMode}
-          className="touch-target h-14"
+          className="touch-target h-14 rounded-2xl"
         >
           Horaire <ArrowRight className="h-4 w-4 ml-2" />
         </Button>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useActivePiano } from "@/hooks/useActivePiano";
 import { pianoService } from "@/lib/pianoService";
 import { useToast } from "@/hooks/use-toast";
-import { MoreHorizontal, CheckCircle2, X, Edit, Trash2 } from "lucide-react";
+import { MoreHorizontal, CheckCircle2, Edit, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -96,7 +96,7 @@ export function PianoCard({ piano, onSelect }: PianoCardProps) {
             onClick={handleSelect}
             variant={isActive ? "default" : "outline"}
             size="sm"
-            className="flex-1"
+            className="flex-1 h-10 rounded-xl"
           >
             {isActive ? <CheckCircle2 className="mr-2 h-3 w-3" /> : ""} Sélectionner
           </Button>
@@ -104,7 +104,7 @@ export function PianoCard({ piano, onSelect }: PianoCardProps) {
             onClick={() => navigate(`/piano/edit/${piano.id}`)}
             variant="ghost"
             size="sm"
-            className="w-10"
+            className="w-10 h-10 rounded-xl"
           >
             <Edit className="h-3 w-3" />
           </Button>

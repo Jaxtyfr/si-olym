@@ -17,13 +17,14 @@ export function TuningSettings() {
           type="number"
           value={referenceFrequency}
           onChange={(e) => setReferenceFrequency(e.target.value)}
+          className="h-10"
         />
       </div>
 
       <div className="space-y-2">
         <Label>Tempérament</Label>
         <Select value={temperament} onValueChange={setTemperament}>
-          <SelectTrigger className="w-full">
+          <SelectTrigger className="w-full h-10">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -43,6 +44,7 @@ export function TuningSettings() {
           type="number"
           value={stretch}
           onChange={(e) => setStretch(e.target.value)}
+          className="h-10"
         />
       </div>
     </div>

@@ -9,7 +9,6 @@ interface HarmonicWidgetProps {
 export function HarmonicWidget({ className }: HarmonicWidgetProps) {
   const { tuningData } = useTuningData();
 
-  // Générer des harmoniques mock basées sur la note actuelle
   const harmonics = React.useMemo(() => {
     if (!tuningData) return [];
     const base = tuningData.fundamentalMeasured;
@@ -26,7 +25,9 @@ export function HarmonicWidget({ className }: HarmonicWidgetProps) {
   return (
     <div className={cn("glass-card", className)}>
       <div className="p-6 pb-4 border-b border-black/10 dark:border-white/10">
-        <h3 className="text-sm font-semibold text-black dark:text-white">Analyse harmonique</h3>
+        <h3 className="text-sm font-semibold text-black dark:text-white tracking-tight">
+          Analyse harmonique
+        </h3>
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
           Partiels détectés dans le spectre
         </p>
@@ -34,13 +35,19 @@ export function HarmonicWidget({ className }: HarmonicWidgetProps) {
 
       <div className="p-6">
         {/* Graphique du spectre (barres) */}
-        <div className="flex items-end justify-between h-32 gap-2 mb-6">
+        <div className="flex items-end justify-between h-36 gap-2 mb-6">
           {harmonics.map((h) => {
-            const height = Math.max(10, (h.amplitude * 100));
+            const height = Math.max(12, (h.amplitude * 100));
             return (
-              <div key={h.number} className="flex flex-col items-center gap-1">
+              <div key={h.number} className="flex flex-col items-center gap-2">
                 <div
-                  className="w-full bg-black dark:bg-white rounded-t-sm transition-all duration-500"
+                  className={cn(
+                    "w-full rounded-t-xl transition-all duration-500",
+                    h.number === 1
+                      ? "bg-gradient-to-t from-black via-gray-600 to-gray-400"
+                      : "bg-gradient-to-t from-black via-gray-500 to-gray-300",
+                    "dark:from-white dark:via-gray-400 dark:to-gray-200",
+                  )}
                   style={{ height: `${height}%` }}
                 />
                 <span className="text-[10px] text-gray-500 dark:text-gray-400 font-mono">
@@ -54,9 +61,9 @@ export function HarmonicWidget({ className }: HarmonicWidgetProps) {
         {/* Liste des partiels */}
         <div className="space-y-2">
           {harmonics.map((h) => (
-            <div key={h.number} className="flex items-center justify-between py-2">
+            <div key={h.number} className="flex items-center justify-between py-2.5">
               <div className="flex items-center gap-3">
-                <span className="w-4 text-xs font-mono text-gray-500 dark:text-gray-400">
+                <span className="w-5 text-xs font-mono text-gray-500 dark:text-gray-400">
                   H{h.number}
                 </span>
                 <span className="text-sm text-black dark:text-white">
@@ -67,13 +74,18 @@ export function HarmonicWidget({ className }: HarmonicWidgetProps) {
                 <span className="text-xs text-gray-500 dark:text-gray-400">
                   {h.amplitude.toFixed(2)}
                 </span>
-                <div className="w-16 h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div className="w-16 h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
                   <div
-                    className="h-full bg-black dark:bg-white"
+                    className={cn(
+                      "h-full rounded-full",
+                      h.number === 1
+                        ? "bg-black dark:bg-white"
+                        : "bg-gray-400 dark:bg-gray-200",
+                    )}
                     style={{ width: `${h.contribution}%` }}
                   />
                 </div>
-                <span className="w-12 text-xs text-right font-mono text-gray-500 dark:text-gray-400">
+                <span className="w-10 text-xs text-right font-mono text-gray-500 dark:text-gray-400">
                   {h.contribution}%
                 </span>
               </div>

@@ -17,6 +17,7 @@ export function MotorSettings() {
           type="number"
           value={stepsPerRev}
           onChange={(e) => setStepsPerRev(e.target.value)}
+          className="h-10"
         />
       </div>
 

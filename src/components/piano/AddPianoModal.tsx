@@ -1,7 +1,6 @@
 import * as React from "react";
 import { pianoService } from "@/lib/pianoService";
 import { useToast } from "@/hooks/use-toast";
-import { useActivePiano } from "@/hooks/useActivePiano";
 import {
   Dialog,
   DialogContent,
@@ -30,7 +29,6 @@ export function AddPianoModal({ open, onOpenChange, onPianoAdded }: AddPianoModa
   const [model, setModel] = React.useState("");
   const [type, setType] = React.useState<"vertical" | "grand">("vertical");
   const { toast } = useToast();
-  const { setActivePiano } = useActivePiano();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,7 +55,6 @@ export function AddPianoModal({ open, onOpenChange, onPianoAdded }: AddPianoModa
       });
       onPianoAdded?.();
       onOpenChange(false);
-      // Reset form
       setName("");
       setManufacturer("");
       setModel("");
@@ -78,7 +75,7 @@ export function AddPianoModal({ open, onOpenChange, onPianoAdded }: AddPianoModa
           <Plus className="h-4 w-4" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md p-6">
         <DialogHeader>
           <DialogTitle>Ajouter un piano</DialogTitle>
           <DialogDescription>

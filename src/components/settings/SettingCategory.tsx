@@ -22,7 +22,7 @@ export function SettingCategory({ title, description, children }: SettingCategor
             <ChevronDown className={cn("h-4 w-4 transition-transform", open ? "rotate-180" : "")} />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-black dark:text-white">{title}</h3>
+            <h3 className="text-sm font-semibold text-black dark:text-white tracking-tight">{title}</h3>
             {description && (
               <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>
             )}

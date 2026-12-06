@@ -65,7 +65,7 @@ export function LaunchButton({ className }: LaunchButtonProps) {
         <Button
           onClick={handleLaunch}
           disabled={!activePiano || isLaunching}
-          className={cn("w-full touch-target h-14", isLaunching ? "opacity-80" : "")}
+          className={cn("w-full touch-target h-14 rounded-2xl", isLaunching ? "opacity-80" : "")}
         >
           {isLaunching ? (
             <>

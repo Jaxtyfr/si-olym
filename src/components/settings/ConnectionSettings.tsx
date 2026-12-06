@@ -41,6 +41,7 @@ export function ConnectionSettings() {
           value={ipAddress}
           onChange={(e) => setIpAddress(e.target.value)}
           placeholder="192.168.1.100"
+          className="h-10"
         />
       </div>
 
@@ -51,6 +52,7 @@ export function ConnectionSettings() {
           value={port}
           onChange={(e) => setPort(e.target.value)}
           placeholder="8080"
+          className="h-10"
         />
       </div>
 
@@ -74,7 +76,7 @@ export function ConnectionSettings() {
           )} />
           <span className={cn(
             "text-sm font-medium",
-            isConnected ? "text-green-600 dark:text-green-400" : "text-gray-500",
+            isConnected ? "text-green-500 dark:text-green-400" : "text-gray-500",
           )}>
             {isConnected ? "Connecté" : "Déconnecté"}
           </span>
@@ -82,7 +84,7 @@ export function ConnectionSettings() {
         <Button
           onClick={isConnected ? handleDisconnect : handleConnect}
           variant={isConnected ? "outline" : "default"}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 h-10 rounded-xl"
         >
           {isConnected ? (
             <>

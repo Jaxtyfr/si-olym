@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 interface SessionConfigProps {
@@ -20,7 +19,9 @@ export function SessionConfig({ className }: SessionConfigProps) {
 
   return (
     <div className={cn("glass-card p-6", className)}>
-      <h3 className="text-sm font-semibold text-black dark:text-white mb-6">Configuration de session</h3>
+      <h3 className="text-sm font-semibold text-black dark:text-white mb-6 tracking-tight">
+        Configuration de session
+      </h3>
 
       <div className="space-y-6">
         <div className="space-y-2">

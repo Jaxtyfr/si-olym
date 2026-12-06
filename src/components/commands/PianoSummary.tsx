@@ -16,7 +16,9 @@ export function PianoSummary({ className }: PianoSummaryProps) {
         <div className="w-12 h-12 rounded-xl bg-black/10 dark:bg-white/10 flex items-center justify-center mx-auto mb-4">
           <PianoIcon className="h-6 w-6 text-gray-400" />
         </div>
-        <h3 className="text-sm font-semibold text-black dark:text-white mb-2">Aucun piano sélectionné</h3>
+        <h3 className="text-sm font-semibold text-black dark:text-white mb-2">
+          Aucun piano sélectionné
+        </h3>
         <p className="text-xs text-gray-500 dark:text-gray-400">
           Veuillez sélectionner un piano depuis la page Piano.
         </p>
@@ -28,7 +30,9 @@ export function PianoSummary({ className }: PianoSummaryProps) {
     <div className={cn("glass-card p-6", className)}>
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="text-sm font-semibold text-black dark:text-white">Piano sélectionné</h3>
+          <h3 className="text-sm font-semibold text-black dark:text-white tracking-tight">
+            Piano sélectionné
+          </h3>
           <p className="text-xs text-gray-500 dark:text-gray-400">
             {activePiano.manufacturer} • {activePiano.model}
           </p>
@@ -51,7 +55,7 @@ export function PianoSummary({ className }: PianoSummaryProps) {
         </div>
         <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5">
           <span className="text-sm text-gray-500 dark:text-gray-400">Statut</span>
-          <span className="text-xs font-medium bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 px-2 py-1 rounded-full">
+          <span className="text-xs font-medium bg-green-500/10 dark:bg-green-500/20 text-green-500 dark:text-green-400 px-2 py-1 rounded-full">
             Prêt pour accordage
           </span>
         </div>

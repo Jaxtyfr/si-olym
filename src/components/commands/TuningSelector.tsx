@@ -1,6 +1,5 @@
 import * as React from "react";
 import { useToast } from "@/hooks/use-toast";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -39,50 +38,62 @@ export function TuningSelector({ className }: TuningSelectorProps) {
           Choix d'accordage
         </h3>
         <div className="space-y-3">
-          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-smooth">
-            <input
-              type="radio"
-              checked={tuningType === "standard"}
-              onChange={() => setTuningType("standard")}
-              className="w-4 h-4 text-primary"
-            />
-            <div>
-              <div className="text-sm font-medium text-black dark:text-white">Standard (440 Hz)</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Tempérament égal classique</div>
+          <div className="tuning-option hover:bg-black/5 dark:hover:bg-white/5">
+            <div className="tuning-option-top">
+              <input
+                type="radio"
+                checked={tuningType === "standard"}
+                onChange={() => setTuningType("standard")}
+                className="tuning-radio"
+                aria-label="Standard (440 Hz)"
+              />
+              <div className="tuning-option-copy">
+                <div className="text-sm font-medium text-black dark:text-white">Standard (440 Hz)</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">Tempérament égal classique</div>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-smooth">
-            <input
-              type="radio"
-              checked={tuningType === "custom"}
-              onChange={() => setTuningType("custom")}
-              className="w-4 h-4 text-primary"
-            />
-            <div>
-              <div className="text-sm font-medium text-black dark:text-white">Personnalisé</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Fréquence de La4 personnalisée</div>
+
+          <div className="tuning-option hover:bg-black/5 dark:hover:bg-white/5">
+            <div className="tuning-option-top">
+              <input
+                type="radio"
+                checked={tuningType === "custom"}
+                onChange={() => setTuningType("custom")}
+                className="tuning-radio"
+                aria-label="Personnalisé"
+              />
+              <div className="tuning-option-copy">
+                <div className="text-sm font-medium text-black dark:text-white">Personnalisé</div>
+                <div className="tuning-option-description text-xs text-gray-500 dark:text-gray-400">Fréquence de La4 personnalisée</div>
+              </div>
             </div>
-            <div className="ml-8 flex items-center gap-2">
+            <div className="tuning-frequency-row">
               <Input
                 type="number"
                 placeholder="440"
                 value={customFrequency}
                 onChange={(e) => setCustomFrequency(e.target.value)}
-                className="w-20 h-9 text-sm"
+                className="tuning-frequency-input h-12 w-[100px] rounded-full text-center text-base"
+                aria-label="Fréquence La4 personnalisée en hertz"
               />
               <span className="text-xs text-gray-500">Hz</span>
             </div>
           </div>
-          <div className="flex items-center gap-3 p-3 rounded-xl border border-black/10 dark:border-white/10 cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-smooth">
-            <input
-              type="radio"
-              checked={tuningType === "historical"}
-              onChange={() => setTuningType("historical")}
-              className="w-4 h-4 text-primary"
-            />
-            <div>
-              <div className="text-sm font-medium text-black dark:text-white">Historique</div>
-              <div className="text-xs text-gray-500 dark:text-gray-400">Derniers accordages utilisés</div>
+
+          <div className="tuning-option hover:bg-black/5 dark:hover:bg-white/5">
+            <div className="tuning-option-top">
+              <input
+                type="radio"
+                checked={tuningType === "historical"}
+                onChange={() => setTuningType("historical")}
+                className="tuning-radio"
+                aria-label="Historique"
+              />
+              <div className="tuning-option-copy">
+                <div className="text-sm font-medium text-black dark:text-white">Historique</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">Derniers accordages utilisés</div>
+              </div>
             </div>
           </div>
         </div>

@@ -46,23 +46,25 @@ export function LaunchButton({ className }: LaunchButtonProps) {
 
   return (
     <div className={cn("glass-card p-6", className)}>
-      <div className="space-y-4">
-        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5">
-          <div className="flex items-center gap-3">
-            <PianoIconLucide className="h-4 w-4 text-gray-500" />
-            <span className="text-sm text-gray-500 dark:text-gray-400">Piano cible</span>
+      <div className="space-y-5">
+        <div className="space-y-3">
+          <div className="launch-summary-row rounded-xl bg-black/5 dark:bg-white/5">
+            <div className="launch-summary-label">
+              <PianoIconLucide className="h-4 w-4 shrink-0 text-gray-500" />
+              <span className="text-sm text-gray-500 dark:text-gray-400">Piano cible</span>
+            </div>
+            <span className="launch-summary-value text-sm font-medium text-black dark:text-white">
+              {activePiano ? activePiano.name : "Aucun"}
+            </span>
           </div>
-          <span className="text-sm font-medium text-black dark:text-white">
-            {activePiano ? activePiano.name : "Aucun"}
-          </span>
-        </div>
 
-        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5">
-          <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-4 w-4 text-gray-500" />
-            <span className="text-sm text-gray-500 dark:text-gray-400">Tempérament</span>
+          <div className="launch-summary-row rounded-xl bg-black/5 dark:bg-white/5">
+            <div className="launch-summary-label">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-gray-500" />
+              <span className="text-sm text-gray-500 dark:text-gray-400">Tempérament</span>
+            </div>
+            <span className="launch-summary-value text-sm font-medium text-black dark:text-white">Standard (440 Hz)</span>
           </div>
-          <span className="text-sm font-medium text-black dark:text-white">Standard (440 Hz)</span>
         </div>
 
         <Button

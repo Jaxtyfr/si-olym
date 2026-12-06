@@ -320,6 +320,59 @@ button, input, select, textarea { font: inherit; }
 }
 .app-frame .glass-switch[data-state="checked"] > span { transform: translateX(24px) !important; }
 
+.launch-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  max-width: 100%;
+  padding: 14px 18px;
+  box-sizing: border-box;
+}
+.launch-summary-label { display: flex; flex-shrink: 0; align-items: center; gap: 12px; white-space: nowrap; }
+.launch-summary-value { flex: 1; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.tuning-option {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--rim);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background var(--t), border-color var(--t);
+}
+.tuning-option > * { box-sizing: border-box; max-width: 100%; min-width: 0; }
+.tuning-option-top { display: flex; align-items: flex-start; gap: 12px; width: 100%; max-width: 100%; min-width: 0; }
+.tuning-option-copy { flex: 1; min-width: 0; max-width: 100%; }
+.tuning-option-copy > :first-child { white-space: nowrap; }
+.tuning-option-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.app-frame input.tuning-radio {
+  appearance: none;
+  display: grid;
+  flex: 0 0 24px;
+  place-items: center;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px !important;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 50%;
+  background: transparent;
+  accent-color: transparent;
+  cursor: pointer;
+}
+.app-frame input.tuning-radio::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .5); transform: scale(0); transition: transform 150ms ease; }
+.app-frame input.tuning-radio:checked::before { transform: scale(1); }
+.app-frame input.tuning-radio:focus-visible { outline: 2px solid rgba(255, 255, 255, .72); outline-offset: 3px; }
+.tuning-frequency-row { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.app-frame input.tuning-frequency-input { flex: 0 0 100px; width: 100px !important; max-width: 100%; height: 48px; min-height: 48px !important; box-sizing: border-box; border-radius: 999px; text-align: center; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .delta-gauge-arc, .delta-gauge-needle { transition: none !important; }

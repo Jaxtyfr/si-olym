@@ -50,4 +50,24 @@ test("four tabs fit the iPhone 15 app frame without horizontal overflow", async 
   await expect(inharmonicSwitch).toHaveAttribute("aria-checked", "false");
   await page.getByText("Ajuste les partiels supérieurs").click();
   await expect(inharmonicSwitch).toHaveAttribute("aria-checked", "true");
+
+  const summaryRows = page.locator(".launch-summary-row");
+  await expect(summaryRows).toHaveCount(2);
+  await expect(summaryRows.first()).toHaveCSS("min-height", "56px");
+  await expect(summaryRows.first()).toHaveCSS("padding", "14px 18px");
+  await expect(summaryRows.first().locator(".launch-summary-label")).toHaveCSS("white-space", "nowrap");
+  await expect(summaryRows.first().locator(".launch-summary-value")).toHaveCSS("text-align", "right");
+
+  const tuningOptions = page.locator(".tuning-option");
+  await expect(tuningOptions).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await expect(tuningOptions.nth(index)).toHaveCSS("padding", "18px");
+    const optionBox = await tuningOptions.nth(index).boundingBox();
+    expect(optionBox).not.toBeNull();
+    expect(optionBox!.x + optionBox!.width).toBeLessThanOrEqual(393);
+  }
+  await expect(tuningOptions.nth(1).locator(".tuning-option-copy > :first-child")).toHaveCSS("white-space", "nowrap");
+  await expect(tuningOptions.nth(1).locator(".tuning-frequency-input")).toHaveCSS("width", "100px");
+  await expect(tuningOptions.nth(1).locator(".tuning-frequency-input")).toHaveCSS("height", "48px");
+  await expect(tuningOptions.nth(1).getByRole("radio", { name: "Personnalisé" })).toHaveCSS("appearance", "none");
 });

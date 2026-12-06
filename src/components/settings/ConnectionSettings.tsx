@@ -98,6 +98,12 @@ export function ConnectionSettings() {
         </Button>
       </div>
 
+      {connectionState?.status === "error" && window.location.protocol === "https:" && (
+        <p role="status" className="text-xs text-gray-400">
+          Connexion impossible depuis cette page sécurisée : le Raspberry Pi doit prendre en charge WSS (WebSocket sécurisé). Le mode démonstration reste disponible.
+        </p>
+      )}
+
       {connectionState?.lastConnected && (
         <div className="pt-2">
           <span className="text-[10px] text-gray-400">

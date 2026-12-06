@@ -148,7 +148,7 @@ class RealRaspberryPiService {
 
       this.ws.onclose = () => {
         this.ws = null;
-        this.connectionState.status = "disconnected";
+        this.connectionState.status = window.location.protocol === "https:" ? "error" : "disconnected";
         this.notifyConnectionListeners();
         if (this.connectionState.autoReconnect) {
           this.reconnectTimer = window.setTimeout(() => {

@@ -30,12 +30,11 @@ interface BottomNavProps {
 export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
   return (
     <nav
-      className={cn(
-        "glass-nav fixed bottom-0 left-0 right-0 z-50",
-        "flex items-center justify-center gap-1 px-3 pt-2.5 pb-safe",
-        "safe-area-bottom",
-      )}
+      className="glass-nav lg-tabs"
+      data-active={NAV_ITEMS.findIndex((item) => item.id === activeTab)}
+      aria-label="Navigation principale"
     >
+      <span className="lg-lens" aria-hidden="true" />
       {NAV_ITEMS.map((item) => {
         const isActive = activeTab === item.id;
         const Icon = item.icon;
@@ -43,14 +42,9 @@ export function BottomNav({ activeTab, onTabChange }: BottomNavProps) {
           <button
             key={item.id}
             onClick={() => onTabChange(item.path)}
-            className={cn(
-              "touch-target flex flex-col items-center justify-center gap-1.5",
-              "w-16 h-14 rounded-2xl transition-smooth",
-              isActive
-                ? "bg-white/85 dark:bg-white/10 border border-white/60 dark:border-white/20 text-black dark:text-white shadow-sm"
-                : "text-gray-400 dark:text-gray-500 hover:bg-white/40 dark:hover:bg-white/10",
-            )}
+            className={cn("lg-tab touch-target", isActive && "on")}
             aria-pressed={isActive}
+            aria-label={item.label}
           >
             <Icon className={cn("h-5 w-5", isActive ? "" : "opacity-60")} />
             <span

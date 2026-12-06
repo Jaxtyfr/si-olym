@@ -43,14 +43,14 @@ export function PianoCard({ piano, onSelect, onEdit }: PianoCardProps) {
   const isActive = piano.isActive;
 
   return (
-    <div className={cn("glass-card touch-target", isActive ? "border-2 border-black/40 dark:border-white/40" : "")}>
-      <div className="flex flex-col gap-4">
+    <div className={cn("glass-card touch-target px-5 pt-6 pb-5", isActive ? "border-2 border-black/40 dark:border-white/40" : "")}>
+      <div className="flex flex-col gap-[14px]">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-black/10 dark:bg-white/10 flex items-center justify-center">
+          <div className="flex min-w-0 items-center gap-[14px]">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-black/10 dark:bg-white/10 flex items-center justify-center">
               <PianoIcon className="h-5 w-5 text-black dark:text-white" />
             </div>
-            <div>
+            <div className="min-w-0 flex flex-col gap-1">
               <h3 className="font-semibold text-black dark:text-white">{piano.name}</h3>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 {piano.manufacturer} • {piano.model}
@@ -78,26 +78,26 @@ export function PianoCard({ piano, onSelect, onEdit }: PianoCardProps) {
           </DropdownMenu>
         </div>
 
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex h-9 items-center justify-between text-xs">
           <span className="text-gray-500 dark:text-gray-400">Type</span>
           <Badge variant={isActive ? "default" : "secondary"}>
             {piano.type === "grand" ? "Queue" : "Droit"}
           </Badge>
         </div>
 
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex h-9 items-center justify-between text-xs">
           <span className="text-gray-500 dark:text-gray-400">Dernier accordage</span>
           <span className="font-medium text-black dark:text-white">
             {piano.lastTuning || "Non accordé"}
           </span>
         </div>
 
-        <div className="pt-2 flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2.5">
           <Button
             onClick={handleSelect}
             variant={isActive ? "default" : "outline"}
             size="sm"
-            className="flex-1 h-10 rounded-xl"
+            className="h-12 flex-1 rounded-full"
           >
             {isActive ? <CheckCircle2 className="mr-2 h-3 w-3" /> : ""} Sélectionner
           </Button>
@@ -105,7 +105,7 @@ export function PianoCard({ piano, onSelect, onEdit }: PianoCardProps) {
             onClick={() => onEdit?.(piano)}
             variant="ghost"
             size="sm"
-            className="w-10 h-10 rounded-xl"
+            className="h-12 w-12 shrink-0 rounded-full"
             aria-label={`Modifier ${piano.name}`}
           >
             <Edit className="h-3 w-3" />

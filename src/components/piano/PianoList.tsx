@@ -48,7 +48,7 @@ export function PianoList({ onPianoSelect, onPianoEdit }: PianoListProps) {
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       {pianos.map((piano) => (
         <PianoCard key={piano.id} piano={piano} onSelect={onPianoSelect} onEdit={onPianoEdit} />
       ))}

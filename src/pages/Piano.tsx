@@ -31,7 +31,7 @@ export default function Piano() {
   };
 
   return (
-    <div className="min-h-dvh bg-background safe-area-bottom pb-28">
+    <div className="min-h-dvh bg-background" style={{ paddingBottom: "calc(140px + env(safe-area-inset-bottom))" }}>
       <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6">
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -53,14 +53,14 @@ export default function Piano() {
 
         <div className="space-y-6">
           <div className="glass-card p-6">
-            <h3 className="text-sm font-semibold text-black dark:text-white mb-4">
+            <h3 className="text-sm font-semibold text-black dark:text-white mb-5">
               Rechercher un piano
             </h3>
             <PianoSearch onSelect={handlePianoSelect} />
           </div>
 
           <div className="glass-card p-6">
-            <h3 className="text-sm font-semibold text-black dark:text-white mb-4">
+            <h3 className="text-sm font-semibold text-black dark:text-white mb-5">
               Mes pianos
             </h3>
             <PianoList onPianoSelect={handlePianoSelect} onPianoEdit={(piano) => { setEditingPiano(piano); setModalOpen(true); }} />

@@ -6,6 +6,15 @@ test("four tabs fit the iPhone 15 app frame without horizontal overflow", async 
 
   const frame = page.locator(".app-frame");
   const content = page.locator(".app-scroll");
+  const deltaGauge = page.getByRole("img", { name: /hertz par rapport à la cible|Pas de signal de fréquence/ });
+  await expect(deltaGauge).toBeVisible();
+  await expect(page.locator(".delta-gauge")).toHaveCSS("width", "220px");
+  const indicatorCard = page.locator(".glass-card").filter({ has: page.getByRole("heading", { name: "Indicateur d'accordage" }) });
+  const gaugeBox = await indicatorCard.locator(".delta-gauge-row").boundingBox();
+  const centsBox = await indicatorCard.getByText("¢", { exact: true }).boundingBox();
+  expect(gaugeBox).not.toBeNull();
+  expect(centsBox).not.toBeNull();
+  expect(centsBox!.y).toBeGreaterThan(gaugeBox!.y + gaugeBox!.height);
   await expect(frame).toHaveCSS("width", "393px");
   await expect(frame).toHaveCSS("height", "852px");
 

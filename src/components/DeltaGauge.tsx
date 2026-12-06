@@ -98,10 +98,8 @@ export function DeltaGauge({ measured, target, range = 5 }: DeltaGaugeProps) {
           />
 
           <g className="delta-gauge-needle" style={{ transform: `rotate(${needleRotation})` }}>
-            <line x1={CENTER} y1={CENTER} x2={CENTER} y2="33" stroke={color} filter={glow} />
+            <line x1="99" y1="28" x2="121" y2="28" stroke={color} filter={glow} />
           </g>
-          <circle cx={CENTER} cy={CENTER} r="10" className="delta-gauge-hub-ring" />
-          <circle cx={CENTER} cy={CENTER} r="6" className="delta-gauge-hub" />
         </svg>
         <div className="delta-gauge-reading" aria-hidden="true">
           <span className="delta-gauge-value" style={{ color: inTune ? "#22c55e" : "var(--ink)" }}>{shownDelta === undefined ? "—" : formatDelta(shownDelta)}</span>

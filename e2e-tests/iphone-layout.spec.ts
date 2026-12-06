@@ -8,7 +8,15 @@ test("four tabs fit the iPhone 15 app frame without horizontal overflow", async 
   const content = page.locator(".app-scroll");
   const deltaGauge = page.getByRole("img", { name: /hertz par rapport à la cible|Pas de signal de fréquence/ });
   await expect(deltaGauge).toBeVisible();
-  await expect(page.locator(".delta-gauge")).toHaveCSS("width", "220px");
+  const gauge = page.locator(".delta-gauge");
+  await expect(gauge).toHaveCSS("width", "220px");
+  await expect(gauge.locator(".delta-gauge-hub, .delta-gauge-hub-ring")).toHaveCount(0);
+  await expect(gauge.locator(".delta-gauge-needle line")).toHaveAttribute("x2", "121");
+  const readingBox = await gauge.locator(".delta-gauge-reading").boundingBox();
+  const needleBox = await gauge.locator(".delta-gauge-needle line").boundingBox();
+  expect(readingBox).not.toBeNull();
+  expect(needleBox).not.toBeNull();
+  expect(needleBox!.y + needleBox!.height).toBeLessThan(readingBox!.y);
   const indicatorCard = page.locator(".glass-card").filter({ has: page.getByRole("heading", { name: "Indicateur d'accordage" }) });
   const gaugeBox = await indicatorCard.locator(".delta-gauge-row").boundingBox();
   const centsBox = await indicatorCard.getByText("¢", { exact: true }).boundingBox();

@@ -23,8 +23,8 @@ export default function Accordage() {
   }, [isMock, toast]);
 
   return (
-    <div className="min-h-dvh bg-background safe-area-bottom">
-      <div className="max-w-md mx-auto px-4 py-6">
+    <div className="min-h-dvh bg-background safe-area-bottom pb-28">
+      <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6">
         {/* Header avec statut de connexion */}
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -35,10 +35,10 @@ export default function Accordage() {
               Suivi en temps réel de l'accordage de piano
             </p>
           </div>
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10">
-            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10" aria-label={isMock ? "Données de démonstration" : systemStatus?.rpiCommunication === "connected" ? "Raspberry Pi connecté" : "Raspberry Pi déconnecté"}>
+            <div className="w-2 h-2 rounded-full bg-gray-500" />
             <span className="text-xs font-medium text-black dark:text-white">
-              {systemStatus?.rpiCommunication === "connected" ? "RPi connecté" : "RPi déconnecté"}
+              {isMock ? "Démo · données simulées" : systemStatus?.rpiCommunication === "connected" ? "RPi connecté" : "RPi déconnecté"}
             </span>
           </div>
         </div>

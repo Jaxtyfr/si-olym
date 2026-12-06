@@ -9,8 +9,8 @@ import { GeneralSettings } from "@/components/settings/GeneralSettings";
 
 export default function Reglages() {
   return (
-    <div className="min-h-dvh bg-background safe-area-bottom">
-      <div className="max-w-md mx-auto px-4 py-6">
+    <div className="min-h-dvh bg-background safe-area-bottom pb-28">
+      <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6">
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-black dark:text-white tracking-tight">
             Réglages

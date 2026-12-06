@@ -64,6 +64,7 @@ function initPianos(): Piano[] {
 function savePianos() {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(pianos));
+  window.dispatchEvent(new Event("piano-data-changed"));
 }
 
 initPianos();

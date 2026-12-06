@@ -1,6 +1,6 @@
 import * as React from "react";
-import { useNavigate } from "react-router-dom";
 import { useActivePiano } from "@/hooks/useActivePiano";
+import type { Piano } from "@/lib/types";
 import { pianoService } from "@/lib/pianoService";
 import { useToast } from "@/hooks/use-toast";
 import { MoreHorizontal, CheckCircle2, Edit, Trash2 } from "lucide-react";
@@ -10,13 +10,13 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { cn } from "@/lib/utils";
 
 interface PianoCardProps {
-  piano: any;
-  onSelect?: (piano: any) => void;
+  piano: Piano;
+  onSelect?: (piano: Piano) => void;
+  onEdit?: (piano: Piano) => void;
 }
 
-export function PianoCard({ piano, onSelect }: PianoCardProps) {
-  const navigate = useNavigate();
-  const { setActivePiano } = useActivePiano();
+export function PianoCard({ piano, onSelect, onEdit }: PianoCardProps) {
+  const { activePiano, setActivePiano, clearActivePiano } = useActivePiano();
   const { toast } = useToast();
 
   const handleSelect = async () => {
@@ -32,6 +32,7 @@ export function PianoCard({ piano, onSelect }: PianoCardProps) {
     if (!window.confirm(`Supprimer le piano "${piano.name}" ?`)) return;
     const success = await pianoService.delete(piano.id);
     if (success) {
+      if (activePiano?.id === piano.id) clearActivePiano();
       toast({
         title: "Piano supprimé",
         description: `${piano.name} a été supprimé`,
@@ -66,7 +67,7 @@ export function PianoCard({ piano, onSelect }: PianoCardProps) {
               <DropdownMenuItem onClick={handleSelect}>
                 {isActive ? "Déjà sélectionné" : "Sélectionner"}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => navigate(`/piano/edit/${piano.id}`)}>
+              <DropdownMenuItem onClick={() => onEdit?.(piano)}>
                 <Edit className="mr-2 h-4 w-4" /> Modifier
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -101,10 +102,11 @@ export function PianoCard({ piano, onSelect }: PianoCardProps) {
             {isActive ? <CheckCircle2 className="mr-2 h-3 w-3" /> : ""} Sélectionner
           </Button>
           <Button
-            onClick={() => navigate(`/piano/edit/${piano.id}`)}
+            onClick={() => onEdit?.(piano)}
             variant="ghost"
             size="sm"
             className="w-10 h-10 rounded-xl"
+            aria-label={`Modifier ${piano.name}`}
           >
             <Edit className="h-3 w-3" />
           </Button>

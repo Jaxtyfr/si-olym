@@ -26,6 +26,9 @@ export function LaunchButton({ className }: LaunchButtonProps) {
       return;
     }
 
+    const confirmed = window.confirm(`Démarrer une session pour ${activePiano.name} avec les paramètres affichés ?`);
+    if (!confirmed) return;
+
     setIsLaunching(true);
     sendCommand("tuning:launch-session", {
       pianoId: activePiano.id,

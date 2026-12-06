@@ -5,17 +5,23 @@ import type { Piano } from "@/lib/types";
 
 interface PianoListProps {
   onPianoSelect?: (piano: Piano) => void;
+  onPianoEdit?: (piano: Piano) => void;
 }
 
-export function PianoList({ onPianoSelect }: PianoListProps) {
+export function PianoList({ onPianoSelect, onPianoEdit }: PianoListProps) {
   const [pianos, setPianos] = React.useState<Piano[]>([]);
   const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
-    pianoService.getAll().then((data) => {
-      setPianos(data);
-      setLoading(false);
-    });
+    const refresh = () => {
+      pianoService.getAll().then((data) => {
+        setPianos(data);
+        setLoading(false);
+      });
+    };
+    refresh();
+    window.addEventListener("piano-data-changed", refresh);
+    return () => window.removeEventListener("piano-data-changed", refresh);
   }, []);
 
   if (loading) {
@@ -44,7 +50,7 @@ export function PianoList({ onPianoSelect }: PianoListProps) {
   return (
     <div className="space-y-3">
       {pianos.map((piano) => (
-        <PianoCard key={piano.id} piano={piano} onSelect={onPianoSelect} />
+        <PianoCard key={piano.id} piano={piano} onSelect={onPianoSelect} onEdit={onPianoEdit} />
       ))}
     </div>
   );

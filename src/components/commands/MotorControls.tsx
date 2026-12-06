@@ -11,11 +11,12 @@ interface MotorControlsProps {
 }
 
 export function MotorControls({ className }: MotorControlsProps) {
-  const { motorState, sendCommand } = useTuningData();
+  const { motorState, sendCommand, isMock } = useTuningData();
   const { toast } = useToast();
-  const [manualMode, setManualMode] = React.useState(false);
+  const [manualMode, setManualMode] = React.useState(true);
 
   const handleCW = () => {
+    if (!window.confirm("Confirmer la rotation horaire du moteur ? Gardez les mains éloignées du mécanisme.")) return;
     sendCommand("motor:cw");
     toast({
       title: "Moteur",
@@ -24,6 +25,7 @@ export function MotorControls({ className }: MotorControlsProps) {
   };
 
   const handleCCW = () => {
+    if (!window.confirm("Confirmer la rotation anti-horaire du moteur ? Gardez les mains éloignées du mécanisme.")) return;
     sendCommand("motor:ccw");
     toast({
       title: "Moteur",
@@ -64,11 +66,11 @@ export function MotorControls({ className }: MotorControlsProps) {
 
       <div className="grid grid-cols-3 gap-3">
         <Button
-          onClick={handleCCW}
-          variant="outline"
-          disabled={manualMode}
-          className="touch-target h-14 rounded-2xl"
-        >
+        onClick={handleCCW}
+        variant="outline"
+        disabled={!manualMode || isMock}
+        className="touch-target h-14 rounded-2xl"
+      >
           <ArrowLeft className="h-4 w-4 mr-2" /> Anti-horaire
         </Button>
         <Button
@@ -81,13 +83,14 @@ export function MotorControls({ className }: MotorControlsProps) {
         <Button
           onClick={handleCW}
           variant="outline"
-          disabled={manualMode}
+          disabled={!manualMode || isMock}
           className="touch-target h-14 rounded-2xl"
         >
           Horaire <ArrowRight className="h-4 w-4 ml-2" />
         </Button>
       </div>
 
+      {isMock && <p className="mt-3 text-xs text-gray-500">Mode démonstration : moteur simulé, rotation désactivée.</p>}
       <div className="mt-6 space-y-3">
         <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5">
           <span className="text-sm text-gray-500 dark:text-gray-400">Position</span>

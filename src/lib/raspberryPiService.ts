@@ -83,20 +83,20 @@ function generateMockTuningData(): TuningData {
 
 function generateMockSystemStatus(): SystemStatus {
   return {
-    microphone: Math.random() > 0.1 ? "connected" : "disconnected",
-    signalQuality: Math.random() > 0.2 ? "good" : Math.random() > 0.5 ? "medium" : "poor",
-    rpiCommunication: Math.random() > 0.05 ? "connected" : "disconnected",
-    motor: Math.random() > 0.1 ? "idle" : "active",
-    frequencyMeasurement: "measuring",
+    microphone: "disconnected",
+    signalQuality: "disconnected",
+    rpiCommunication: "disconnected",
+    motor: "idle",
+    frequencyMeasurement: "idle",
   };
 }
 
 function generateMockMotorState(): MotorState {
   return {
     direction: "stopped",
-    position: Math.floor(Math.random() * 1000),
-    isMoving: Math.random() > 0.8,
-    mode: "automatic",
+    position: 0,
+    isMoving: false,
+    mode: "manual",
   };
 }
 

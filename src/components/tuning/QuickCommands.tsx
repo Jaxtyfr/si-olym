@@ -63,7 +63,7 @@ export function QuickCommands({ className }: QuickCommandsProps) {
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 gap-3">
         <Button
           onClick={handleStart}
           variant="default"

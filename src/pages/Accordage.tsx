@@ -23,8 +23,8 @@ export default function Accordage() {
   }, [isMock, toast]);
 
   return (
-    <div className="min-h-dvh bg-background safe-area-bottom pb-28">
-      <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6">
+    <div className="min-h-dvh bg-background pb-[140px]">
+          <div className="w-full px-5 pt-0 pb-6">
         {/* Header avec statut de connexion */}
         <div className="flex items-center justify-between mb-6">
           <div>
@@ -47,8 +47,8 @@ export default function Accordage() {
           {/* Widget 1: Fréquence mesurée */}
           <FrequencyWidget className="stagger-1 fade-in-up" />
 
-          {/* Widget 2: Indicateur d'accordage + Note côte à côte sur desktop, empilés sur mobile */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Widget 2: Indicateur d'accordage + Note empilés verticalement */}
+          <div className="grid grid-cols-1 gap-4">
             <NeedleIndicator className="stagger-2 fade-in-up" />
             <NoteWidget className="stagger-3 fade-in-up" />
           </div>
@@ -56,8 +56,8 @@ export default function Accordage() {
           {/* Widget 3: Analyse harmonique */}
           <HarmonicWidget className="stagger-4 fade-in-up" />
 
-          {/* Widget 4: État du système + Progression */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Widget 4: État du système + Progression empilés verticalement */}
+          <div className="grid grid-cols-1 gap-4">
             <SystemStatus className="stagger-5 fade-in-up" />
             <ProgressWidget className="stagger-6 fade-in-up" />
           </div>

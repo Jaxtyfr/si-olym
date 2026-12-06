@@ -23,10 +23,14 @@ export default function Index() {
 
   return (
     <ActivePianoProvider>
-      <div className="min-h-screen bg-background relative z-[1]">
-        <div className="lg-bg" aria-hidden="true"><i /><i /><i /></div>
-        <Outlet />
-        <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
+      <div className="app-stage">
+        <div className="app-frame">
+          <div className="lg-bg" aria-hidden="true"><i /><i /><i /></div>
+          <main className="app-scroll">
+            <Outlet />
+          </main>
+          <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
+        </div>
       </div>
     </ActivePianoProvider>
   );

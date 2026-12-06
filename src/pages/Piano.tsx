@@ -32,7 +32,7 @@ export default function Piano() {
 
   return (
     <div className="min-h-dvh bg-background" style={{ paddingBottom: "calc(140px + env(safe-area-inset-bottom))" }}>
-      <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6">
+      <div className="w-full px-5 pt-0 pb-6">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-black dark:text-white tracking-tight">

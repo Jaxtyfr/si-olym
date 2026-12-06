@@ -58,7 +58,7 @@ export function ProgressWidget({ className }: ProgressWidgetProps) {
             <Progress value={progress} className="h-2.5" />
           </div>
 
-          <div className="grid grid-cols-3 gap-3 text-center">
+          <div className="grid grid-cols-1 gap-3 text-center">
             <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5">
               <div className="text-2xl font-bold text-black dark:text-white">{tunedNotes}</div>
               <div className="text-xs text-gray-500 dark:text-gray-400">Accordées</div>

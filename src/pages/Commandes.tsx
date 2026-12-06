@@ -7,8 +7,8 @@ import { LaunchButton } from "@/components/commands/LaunchButton";
 
 export default function Commandes() {
   return (
-    <div className="min-h-dvh bg-background safe-area-bottom pb-28">
-      <div className="max-w-5xl mx-auto px-4 py-6 sm:px-6">
+    <div className="min-h-dvh bg-background pb-[140px]">
+          <div className="w-full px-5 pt-0 pb-6">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-black dark:text-white tracking-tight">
             Commandes

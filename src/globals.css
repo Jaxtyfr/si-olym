@@ -46,12 +46,11 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html { min-height: 100%; touch-action: manipulation; }
+html, body, #root { width: 100%; height: 100%; overflow: hidden; touch-action: manipulation; }
 body {
-  min-height: 100dvh;
   margin: 0;
   color: var(--ink);
-  background: var(--bg-0);
+  background: #050607;
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   font-feature-settings: "rlig" 1, "calt" 1;
@@ -61,8 +60,42 @@ button, input, select, textarea { font: inherit; }
 .safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }
 .safe-area-top { padding-top: env(safe-area-inset-top); }
 
+.app-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #050607;
+}
+.app-frame {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: min(393px, 100vw);
+  height: min(852px, 100dvh);
+  overflow: hidden;
+  background: var(--bg-0);
+  box-shadow: 0 0 80px rgba(0, 0, 0, .7);
+}
+.app-scroll {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+  padding-top: max(59px, env(safe-area-inset-top));
+  -webkit-overflow-scrolling: touch;
+}
+.app-scroll::-webkit-scrollbar { display: none; }
+.app-bg-contents { position: relative; z-index: 1; }
+
 .lg-bg {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
@@ -117,10 +150,10 @@ button, input, select, textarea { font: inherit; }
 .lg-range::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, #fff, #cfd2d8); box-shadow: 0 3px 10px rgba(0, 0, 0, .6); }
 
 .lg-tabs, .glass-nav {
-  position: fixed;
+  position: absolute;
   left: 50%;
   right: auto;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  bottom: calc(16px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   width: min(430px, calc(100% - 32px));
   z-index: 50;
@@ -154,7 +187,7 @@ button, input, select, textarea { font: inherit; }
   border-radius: var(--r-pill);
   cursor: pointer;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   transition: color var(--t), transform var(--t) var(--ease), background var(--t);
 }
 .lg-tab svg, .glass-nav button svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: filter var(--t); }
@@ -210,6 +243,18 @@ button, input, select, textarea { font: inherit; }
   .lg-card, .glass-panel, .glass-card { background: #1a1b20; }
   .lg-btn, .glass-btn { background: #202229; }
 }
+
+.app-frame h1 { font-size: 34px; line-height: 1.15; }
+.app-frame h3 { font-size: 20px; line-height: 1.25; }
+.app-frame .text-sm { font-size: 16px; }
+.app-frame .text-xs { font-size: 14px; }
+.app-frame [class~="text-[10px]"], .app-frame [class~="text-[11px]"] { font-size: 12px; }
+.app-frame input, .app-frame select, .app-frame textarea { min-height: 44px; font-size: 16px !important; }
+.app-frame button, .app-frame a, .app-frame [role="button"] { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.app-frame button, .app-frame [role="button"] { min-height: 44px; }
+.app-frame button.h-14, .app-frame button.h-16 { height: 52px; min-height: 52px; }
+.app-frame button:active, .app-frame a:active, .app-frame [role="button"]:active { transform: scale(.97); }
+.app-frame, .app-scroll, .app-scroll > * { max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

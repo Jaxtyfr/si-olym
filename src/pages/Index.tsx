@@ -25,6 +25,7 @@ export default function Index() {
     <ActivePianoProvider>
       <div className="app-stage">
         <div className="app-frame">
+          <div className="app-bg" aria-hidden="true" />
           <main className="app-scroll">
             <Outlet />
           </main>

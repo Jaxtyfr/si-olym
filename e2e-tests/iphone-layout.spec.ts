@@ -35,6 +35,14 @@ test("four tabs fit the iPhone 15 app frame without horizontal overflow", async 
     await page.getByRole("button", { name: tab, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading, exact: true })).toBeVisible();
     expect(await content.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
+    const background = await page.evaluate(() => {
+      const style = getComputedStyle(document.body, "::before");
+      return { position: style.position, inset: style.inset, size: style.backgroundSize, image: style.backgroundImage };
+    });
+    expect(background.position).toBe("fixed");
+    expect(background.inset).toBe("0px");
+    expect(background.size).toBe("cover");
+    expect(background.image).toContain("/backgrounds/app-background.png");
   }
 
   await page.getByRole("button", { name: "Commandes", exact: true }).click();

@@ -1,0 +1,105 @@
+import * as React from "react";
+import { useTuningData } from "@/hooks/useTuningData";
+import { useToast } from "@/hooks/use-toast";
+import { ArrowLeft, ArrowRight, StopCircle, Power } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
+import { cn } from "@/lib/utils";
+
+interface MotorControlsProps {
+  className?: string;
+}
+
+export function MotorControls({ className }: MotorControlsProps) {
+  const { motorState, sendCommand } = useTuningData();
+  const { toast } = useToast();
+  const [manualMode, setManualMode] = React.useState(false);
+
+  const handleCW = () => {
+    sendCommand("motor:cw");
+    toast({
+      title: "Moteur",
+      description: "Rotation horaire",
+    });
+  };
+
+  const handleCCW = () => {
+    sendCommand("motor:ccw");
+    toast({
+      title: "Moteur",
+      description: "Rotation anti-horaire",
+    });
+  };
+
+  const handleStop = () => {
+    sendCommand("motor:stop");
+    toast({
+      title: "Moteur",
+      description: "Arrêt immédiat",
+      variant: "destructive",
+    });
+  };
+
+  return (
+    <div className={cn("glass-card p-6", className)}>
+      <div className="mb-6">
+        <h3 className="text-sm font-semibold text-black dark:text-white mb-3">Pilotage moteur</h3>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Switch checked={manualMode} onCheckedChange={setManualMode} />
+            <span className="text-sm text-black dark:text-white">
+              {manualMode ? "Mode manuel" : "Mode automatique"}
+            </span>
+          </div>
+          <span className={cn(
+            "text-xs font-medium px-2 py-1 rounded-full",
+            motorState?.isMoving ? "bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400" : "bg-gray-100 dark:bg-gray-800 text-gray-500",
+          )}>
+            {motorState?.isMoving ? "En mouvement" : "Arrêté"}
+          </span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-4">
+        <Button
+          onClick={handleCCW}
+          variant="outline"
+          disabled={manualMode}
+          className="touch-target h-14"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" /> Anti-horaire
+        </Button>
+        <Button
+          onClick={handleStop}
+          variant="destructive"
+          className="touch-target h-14"
+        >
+          <StopCircle className="h-4 w-4 mr-2" /> Arrêt
+        </Button>
+        <Button
+          onClick={handleCW}
+          variant="outline"
+          disabled={manualMode}
+          className="touch-target h-14"
+        >
+          Horaire <ArrowRight className="h-4 w-4 ml-2" />
+        </Button>
+      </div>
+
+      <div className="mt-6 space-y-3">
+        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5">
+          <span className="text-sm text-gray-500 dark:text-gray-400">Position</span>
+          <span className="text-sm font-mono text-black dark:text-white">
+            {motorState?.position ?? 0} pas
+          </span>
+        </div>
+        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-black/5 dark:bg-white/5">
+          <span className="text-sm text-gray-500 dark:text-gray-400">Direction</span>
+          <span className="text-sm font-medium text-black dark:text-white">
+            {motorState?.direction === "cw" ? "Horaire" : motorState?.direction === "ccw" ? "Anti-horaire" : "Arrêté"}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}

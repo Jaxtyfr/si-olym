@@ -1,19 +1,32 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import * as React from "react";
+import { useLocation, useNavigate, Outlet } from "react-router-dom";
+import { BottomNav } from "@/components/BottomNav";
+import { ActivePianoProvider } from "@/hooks/useActivePiano";
+import { cn } from "@/lib/utils";
 
-import { MadeWithDyad } from "@/components/made-with-dyad";
-
-const Index = () => {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">
-          Start building your amazing project here!
-        </p>
-      </div>
-      <MadeWithDyad />
-    </div>
-  );
+const PATH_TO_TAB: Record<string, string> = {
+  "/accordage": "accordage",
+  "/piano": "piano",
+  "/commandes": "commandes",
+  "/reglages": "reglages",
 };
 
-export default Index;
+export default function Index() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const activeTab = PATH_TO_TAB[location.pathname] || "accordage";
+
+  const handleTabChange = (path: string) => {
+    navigate(path);
+  };
+
+  return (
+    <ActivePianoProvider>
+      <div className="min-h-screen bg-background relative">
+        <Outlet />
+        <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
+      </div>
+    </ActivePianoProvider>
+  );
+}

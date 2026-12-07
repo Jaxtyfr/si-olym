@@ -1,118 +1,104 @@
-import * as React from "react";
-import { useTuningData } from "@/hooks/useTuningData";
-import { useActivePiano } from "@/hooks/useActivePiano";
-import { useToast } from "@/hooks/use-toast";
-import { Play, Pause, Mic, PianoIcon as PianoIconLucide, FastForward, Square as Stop } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import * as React from 'react';
+import { Play, Pause, Square, CirclePlay, SkipForward, Mic } from 'lucide-react';
+import { useSessionStore } from '@/stores/sessionStore';
+import { usePianosStore } from '@/stores/pianosStore';
+import { useTuningStore } from '@/stores/tuningStore';
+import { useConnectionStore } from '@/stores/connectionStore';
+import { piService } from '@/lib/piService';
+import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
-interface QuickCommandsProps {
-  className?: string;
+// Activation selon la machine à états de session (section 6.1).
+function availability(state: string | undefined) {
+  const s = state ?? 'idle';
+  return {
+    start: (s === 'idle' || s === 'ready') && s !== 'running',
+    pause: s === 'running',
+    stop: s === 'running' || s === 'paused',
+    resume: s === 'paused',
+    next: s === 'running' || s === 'paused',
+  };
 }
 
-export function QuickCommands({ className }: QuickCommandsProps) {
-  const { sendCommand } = useTuningData();
-  const { activePiano } = useActivePiano();
+export function QuickCommands({ className }: { className?: string }) {
+  const session = useSessionStore((s) => s.session);
+  const pianos = usePianosStore();
+  const frame = useTuningStore((s) => s.frame);
+  const connected = useConnectionStore((s) => s.status === 'connected');
   const { toast } = useToast();
+  const [pending, setPending] = React.useState<string | null>(null);
 
-  const handleStart = () => {
-    sendCommand("tuning:start");
-    toast({
-      title: "Accordage démarré",
-      description: "Le processus d'accordage a commencé",
-    });
+  const selected = pianos.pianos.find((p) => p.id === pianos.selectedId) ?? null;
+  const avail = availability(session?.state);
+  const state = session?.state ?? 'idle';
+
+  const run = async (action: string, cmd: string, confirm?: () => boolean) => {
+    if (confirm && !confirm()) return;
+    setPending(action);
+    const ok = await piService.send(cmd);
+    setPending(null);
+    if (!ok) toast({ title: 'Commande refusée', description: 'Le Raspberry Pi n\u2019a pas confirmé (ack).', variant: 'destructive' });
   };
 
-  const handlePause = () => {
-    sendCommand("tuning:pause");
-    toast({
-      title: "Accordage en pause",
-    });
-  };
+  const stopConfirmed = () => window.confirm('Arrêter l\u2019accordage ?\n\nLa progression est conservée.');
 
-  const handleResume = () => {
-    sendCommand("tuning:resume");
-    toast({
-      title: "Accordage repris",
-    });
-  };
-
-  const handleStop = () => {
-    sendCommand("tuning:stop");
-    toast({
-      title: "Accordage arrêté",
-      variant: "destructive",
-    });
-  };
-
-  const handleNextNote = () => {
-    sendCommand("tuning:next-note");
-    toast({
-      title: "Note suivante",
-    });
-  };
+  const btn = (active: boolean, primary: boolean, destructive = false) =>
+    cn(
+      'h-16 w-full rounded-2xl flex items-center justify-center gap-2 font-medium transition-all',
+      !active && 'opacity-35 pointer-events-none',
+      pending && 'animate-pulse',
+      destructive
+        ? 'bg-red-900/50 text-red-200 border border-red-500/40 hover:bg-red-900/70'
+        : primary
+          ? 'bg-[#f2f2f0] text-black hover:bg-white'
+          : 'bg-white/5 border border-white/10 hover:bg-white/10',
+    );
 
   return (
-    <div className={cn("glass-card p-6", className)}>
+    <div className={cn('glass-card p-6', className)}>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-black dark:text-white tracking-tight">
-          Commandes rapides
-        </h3>
-        <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
-          {activePiano ? activePiano.name : "Aucun piano"}
-        </span>
+        <h3 className="text-sm font-semibold tracking-tight">Commandes rapides</h3>
+        <span className="text-[11px] text-gray-400">{selected?.name ?? 'Aucun piano'}</span>
       </div>
-
-      <div className="grid grid-cols-1 gap-3">
-        <Button
-          onClick={handleStart}
-          variant="default"
-          className="touch-target h-16 rounded-2xl"
-        >
-          <Play className="h-5 w-5 mr-2" /> Démarrer
+      <div className="space-y-3">
+        <Button className={btn(avail.start && connected, state === 'idle' || state === 'ready')} disabled={!avail.start || !connected} onClick={() => run('start', 'session.start')}>
+          {pending === 'start' ? '…' : <><Play className="h-5 w-5" /> Démarrer</>}
         </Button>
-        <Button
-          onClick={handlePause}
-          variant="outline"
-          className="touch-target h-16 rounded-2xl"
-        >
-          <Pause className="h-5 w-5 mr-2" /> Pause
+        <Button className={btn(avail.pause && connected, state === 'running')} disabled={!avail.pause || !connected} onClick={() => run('pause', 'session.pause')}>
+          {pending === 'pause' ? '…' : <><Pause className="h-5 w-5" /> Pause</>}
         </Button>
-        <Button
-          onClick={handleStop}
-          variant="destructive"
-          className="touch-target h-16 rounded-2xl"
-        >
-          <Stop className="h-5 w-5 mr-2" /> Arrêter
+        <Button className={btn(avail.stop && connected, false, true)} disabled={!avail.stop || !connected} onClick={() => run('stop', 'session.stop', stopConfirmed)}>
+          {pending === 'stop' ? '…' : <><Square className="h-5 w-5" /> Arrêter</>}
         </Button>
-        <Button
-          onClick={handleResume}
-          variant="outline"
-          className="touch-target h-16 rounded-2xl"
-        >
-          <FastForward className="h-5 w-5 mr-2" /> Reprendre
+        <Button className={btn(avail.resume && connected, state === 'paused')} disabled={!avail.resume || !connected} onClick={() => run('resume', 'session.resume')}>
+          {pending === 'resume' ? '…' : <><CirclePlay className="h-5 w-5" /> Reprendre</>}
         </Button>
-        <Button
-          onClick={handleNextNote}
-          variant="outline"
-          className="touch-target h-16 rounded-2xl"
-        >
-          <FastForward className="h-5 w-5 mr-2" /> Suivant
-        </Button>
-        <Button
-          onClick={() => {
-            sendCommand("mic:toggle");
-            toast({
-              title: "Microphone",
-              description: "Basculement du microphone",
-            });
-          }}
-          variant="ghost"
-          className="touch-target h-16 rounded-2xl"
-        >
-          <Mic className="h-5 w-5" />
+        <Button className={btn(avail.next && connected, false)} disabled={!avail.next || !connected} onClick={() => run('next', 'session.next')}>
+          {pending === 'next' ? '…' : <><SkipForward className="h-5 w-5" /> Suivant</>}
         </Button>
       </div>
+      <div className="mt-5 flex justify-center">
+        <div className="relative w-12 h-12">
+          <svg viewBox="0 0 48 48" className="w-full h-full -rotate-90">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="3" />
+            <circle
+              cx="24" cy="24" r="20" fill="none"
+              stroke={frame && frame.input_level > 0.95 ? '#ef4444' : 'rgba(255,255,255,.8)'}
+              strokeWidth="3" strokeLinecap="round"
+              strokeDasharray={2 * Math.PI * 20}
+              strokeDashoffset={2 * Math.PI * 20 * (1 - (frame?.input_level ?? 0))}
+              className="transition-all duration-150"
+            />
+          </svg>
+          <Mic className="absolute inset-0 m-auto h-5 w-5 text-gray-300" />
+        </div>
+      </div>
+      {!pianos.appliedTuning && state === 'idle' && (
+        <p className="text-xs text-orange-300/90 text-center mt-3">
+          Appliquez d'abord un accordage dans l'onglet Commandes.
+        </p>
+      )}
     </div>
   );
 }

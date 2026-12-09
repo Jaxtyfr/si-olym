@@ -13,4 +13,4 @@ export const useSessionStore = create<SessionStore>((set) => ({
   plan: null,
   setSession: (session) => set({ session }),
   setPlan: (plan) => set({ plan }),
-})));
+}));

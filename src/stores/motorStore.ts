@@ -9,4 +9,4 @@ interface MotorStore {
 export const useMotorStore = create<MotorStore>((set) => ({
   state: null,
   set: (state) => set({ state }),
-})));
+}));

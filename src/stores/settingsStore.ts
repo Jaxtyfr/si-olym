@@ -37,4 +37,4 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     persistLocal(local);
     set({ local });
   },
-})));
+}));

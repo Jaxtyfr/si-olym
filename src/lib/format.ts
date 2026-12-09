@@ -81,7 +81,7 @@ export function allNotes(): string[] {
 
 export function relativeAge(ts: number, now: number = Date.now()): string {
   const s = Math.max(0, Math.floor((now - ts) / 1000));
-  if (s < 10) return 'À l'instant';
+  if (s < 10) return 'À l\u2019instant';
   if (s < 60) return 'Il y a ' + s + ' s';
   const m = Math.floor(s / 60);
   if (m < 60) return 'Il y a ' + m + ' min';

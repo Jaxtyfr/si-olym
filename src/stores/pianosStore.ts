@@ -17,4 +17,4 @@ export const usePianosStore = create<PianosStore>((set) => ({
   history: [],
   appliedTuning: null,
   set: (p) => set(p),
-})));
+}));

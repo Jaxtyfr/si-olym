@@ -47,7 +47,7 @@ export function TuningSelector() {
       usePianosStore.getState().set({ appliedTuning: payload });
       toast({ title: 'Accordage appliqué', description: 'La configuration est enregistrée sur le Pi.' });
     } else {
-      toast({ title: 'Échec de l'application', variant: 'destructive' });
+      toast({ title: 'Échec de l\u2019application', variant: 'destructive' });
     }
   };
 
@@ -129,7 +129,7 @@ export function TuningSelector() {
           disabled={!canApply || (!dirty && !!applied)}
           onClick={handleApply}
         >
-          {pending ? '…' : applied && !dirty ? 'Appliqué ✓' : 'Appliquer l'accordage'}
+          {pending ? '…' : applied && !dirty ? 'Appliqué ✓' : 'Appliquer l\u2019accordage'}
         </Button>
       </div>
     </div>

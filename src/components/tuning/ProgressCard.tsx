@@ -21,7 +21,7 @@ export function ProgressCard({ className }: { className?: string }) {
     return () => clearInterval(t);
   }, []);
 
-  const s = session;
+  const s = connected ? session : null;
   const done = s?.state === 'done';
   const paused = s?.state === 'paused';
   const percent = s?.percent ?? 0;
@@ -33,7 +33,7 @@ export function ProgressCard({ className }: { className?: string }) {
         <p className="text-[11px] uppercase tracking-widest text-gray-400">Note actuelle</p>
         <div className="flex items-center justify-between mt-1">
           <div className="flex items-center gap-2">
-            <span className="text-3xl font-bold">{done ? 'Terminé' : s?.current_note ?? '—'}</span>
+            <span className="text-3xl font-bold">{done ? 'Terminé' : (s?.current_note ?? '—')}</span>
             {paused && <span className="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 text-[11px]">En pause</span>}
           </div>
           <button className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center" aria-label="Historique complet">

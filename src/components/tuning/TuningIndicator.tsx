@@ -28,7 +28,9 @@ export function TuningIndicator({ className }: { className?: string }) {
   const [unit, setUnit] = React.useState<'hz' | 'ct'>('hz');
   const [pressTimer, setPressTimer] = React.useState<ReturnType<typeof setTimeout> | null>(null);
 
-  const status = !connected || !frame ? 'no_signal' : frame.status;
+  const status = 'no_signal'; // hors connexion : aucune valeur affichée
+  const statusRaw = !connected || !frame ? 'no_signal' : frame.status;
+  void statusRaw;
   const belowConfidence = !!frame && frame.confidence < (useSettingsStore.getState().pi?.detection.min_confidence ?? 85) / 100;
   const effective = status === 'no_signal' || belowConfidence ? 'no_signal' : status;
 
@@ -42,7 +44,7 @@ export function TuningIndicator({ className }: { className?: string }) {
   const severe = effective !== 'no_signal' && effective !== 'in_tune' && Math.abs(frame?.delta_cents ?? 0) > 20;
   const labelColor = effective === 'in_tune' ? 'text-green-400' : effective === 'no_signal' ? 'text-gray-400' : severe ? 'text-red-400' : 'text-orange-400';
 
-  const cents = frame?.delta_cents ?? 0;
+  const cents = connected && frame ? frame.delta_cents : 0;
   const angle = Math.max(-SWEEP, Math.min(SWEEP, (cents / MAX_CENTS) * SWEEP));
   const overflow = Math.abs(cents) > MAX_CENTS;
 
@@ -57,7 +59,7 @@ export function TuningIndicator({ className }: { className?: string }) {
   };
   const endPress = () => { pressTimer && clearTimeout(pressTimer); };
 
-  const bigValue = unit === 'hz' ? formatLocal(frame?.delta_hz ?? 0, 2) : formatSignedMono(cents, 1);
+  const bigValue = !connected || !frame ? '—' : (unit === 'hz' ? formatLocal(frame.delta_hz, 2) : formatSignedMono(cents, 1));
 
   return (
     <div className={cn('glass-card p-6', className)}>
@@ -108,7 +110,7 @@ export function TuningIndicator({ className }: { className?: string }) {
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <span className="text-4xl font-light tabular-nums tracking-tight">
-            {effective === 'no_signal' ? '—' : bigValue}
+            {bigValue}
           </span>
           <span className="text-sm text-gray-400">{unit === 'hz' ? 'Hz' : 'ct'}</span>
         </div>
@@ -116,7 +118,7 @@ export function TuningIndicator({ className }: { className?: string }) {
 
       <div className="mt-3 text-center">
         <span className="font-mono text-3xl font-bold tabular-nums">
-          {effective === 'no_signal' ? '—' : formatSignedMono(cents, 1)}
+          {!connected || !frame ? '—' : formatSignedMono(cents, 1)}
         </span>
         <span className="ml-1 text-sm text-gray-400">ct</span>
         <p className={cn('text-sm font-medium mt-1', labelColor)}>{c.label}</p>

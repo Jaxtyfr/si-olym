@@ -14,9 +14,9 @@ interface ConnectionStore {
 }
 
 export const useConnectionStore = create<ConnectionStore>((set) => ({
-  status: 'connecting',
+  status: 'disconnected',
   link: 'down',
   latencyMs: null,
-  simulation: true,
+  simulation: false,
   set: (p) => set(p),
 }));

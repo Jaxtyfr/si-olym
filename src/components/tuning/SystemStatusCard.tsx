@@ -43,11 +43,11 @@ export function SystemStatusCard({ className }: { className?: string }) {
     <div className={'glass-card p-6 ' + (className ?? '')}>
       <h3 className="text-sm font-semibold tracking-tight">État du système</h3>
       <div className="border-t border-white/10 mt-3 pt-2 divide-y divide-white/5">
-        <Line icon={Wifi} label="Microphone" value="Connecté" sub="Microphone intégré" tone="green" />
-        <Line icon={Wifi} label="Qualité signal" value="Bon" sub="Bon" tone="green" />
+        <Line icon={Wifi} label="Microphone" value={status === 'connected' ? 'Connecté' : '—'} sub={status === 'connected' ? 'Microphone intégré' : undefined} tone={status === 'connected' ? 'green' : 'gray'} />
+        <Line icon={Wifi} label="Qualité signal" value={status === 'connected' ? 'Bon' : '—'} sub={status === 'connected' ? 'Bon' : undefined} tone={status === 'connected' ? 'green' : 'gray'} />
         <Line icon={Wifi} label="Communication RPi" value={status !== 'connected' ? 'Déconnecté' : linkSub} sub={linkSub} tone={linkTone} />
-        <Line icon={Cpu} label="Moteur" value="Simulé" sub="Simulé" tone="orange" />
-        <Line icon={Cpu} label="Fréquence" value="Actif" sub="Actif" tone="green" />
+        <Line icon={Cpu} label="Moteur" value={status === 'connected' ? 'Simulé' : '—'} sub={status === 'connected' ? 'Simulé' : undefined} tone={status === 'connected' ? 'orange' : 'gray'} />
+        <Line icon={Cpu} label="Fréquence" value={status === 'connected' ? 'Actif' : '—'} sub={status === 'connected' ? 'Actif' : undefined} tone={status === 'connected' ? 'green' : 'gray'} />
       </div>
     </div>
   );

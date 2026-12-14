@@ -1,8 +1,6 @@
 import * as React from "react";
 import { useLocation, useNavigate, Outlet } from "react-router-dom";
 import { BottomNav } from "@/components/BottomNav";
-import { ActivePianoProvider } from "@/hooks/useActivePiano";
-import { cn } from "@/lib/utils";
 
 const PATH_TO_TAB: Record<string, string> = {
   "/accordage": "accordage",
@@ -22,7 +20,7 @@ export default function Index() {
   };
 
   return (
-    <ActivePianoProvider>
+    <>
       <div className="app-stage">
         <div className="app-frame">
           <div className="app-bg" aria-hidden="true" />
@@ -32,6 +30,6 @@ export default function Index() {
           <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
         </div>
       </div>
-    </ActivePianoProvider>
+    </>
   );
 }

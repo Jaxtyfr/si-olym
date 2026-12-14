@@ -24,7 +24,7 @@ export function NoteIdentify({ className }: { className?: string }) {
       <div className="mt-4 space-y-2">
         <div className="flex items-center justify-between rounded-2xl bg-white/5 px-4 py-3 border border-white/10">
           <span className="text-sm text-gray-400">Fréquence théorique</span>
-          <span className="font-mono text-sm">{frame ? formatMono(frame.f_target_hz, 2) + ' Hz' : '—'}</span>
+          <span className="font-mono text-sm">{connected && frame ? formatMono(frame.f_target_hz, 2) + ' Hz' : '—'}</span>
         </div>
         <div className="flex items-center justify-between rounded-2xl bg-white/5 px-4 py-3 border border-white/10">
           <span className="text-sm text-gray-400">Fréquence mesurée</span>

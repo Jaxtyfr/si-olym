@@ -26,7 +26,7 @@ function useThrottled<T>(value: T, ms = 200): T {
 export function HarmonicAnalysis({ className }: { className?: string }) {
   const frame = useTuningStore((s) => s.frame);
   const connected = useConnectionStore((s) => s.status === 'connected');
-  const throttled = useThrottled(frame);
+  const throttled = useThrottled(connected ? frame : null);
   const harmonics = React.useMemo(() => {
     const hs = throttled?.harmonics ?? [];
     return Array.from({ length: 6 }, (_, i) => hs.find((h) => h.n === i + 1) ?? { n: i + 1, freq_hz: null, amp: 0 });

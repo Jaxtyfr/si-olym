@@ -16,7 +16,7 @@ const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
-    piService.start();
+    // Démarrage : déconnecté par défaut. La simulation se lance depuis Réglages > Connexion.
     const onHide = () => {
       // Sécurité : arrête le jog moteur quand l'app passe en arrière-plan
       if (document.visibilityState === 'hidden') piService.send('motor.jog', { direction: 'stop' });
@@ -24,7 +24,6 @@ const App = () => {
     document.addEventListener('visibilitychange', onHide);
     return () => {
       document.removeEventListener('visibilitychange', onHide);
-      piService.stop();
     };
   }, []);
 

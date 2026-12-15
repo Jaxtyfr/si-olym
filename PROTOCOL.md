@@ -32,7 +32,7 @@ Poussé à la connexion et sur demande.
   "selected_piano": null,
   "system": { "microphone":"Microphone intégré","signal_quality":"good","rpi_link":"ok","motor":"idle","frequency_engine":"active","latency_ms":12 },
   "motor": { "manual_enabled":false,"direction":"stopped","position_steps":0,"simulated":false },
-  "settings": { "audio":{"input_device":"Microphone intégré","input_devices":["Microphone intégré"],"sample_rate":44100,"buffer_size":256},"detection":{"min_confidence":85,"fft_size":16384,"smoothing":50},"tuning":{"a4_hz":440,"temperament":"Tempérament égal","temperaments":["Tempérament égal"],"stretch_cents":0},"motor":{"steps_per_revolution":200,"microsteps":16,"invert_direction":false,"steps_per_cent":3.2,"max_correction_cents":40,"max_speed":1000,"acceleration":500},"limits":{} },
+  "settings": { "audio":{"input_device":"Microphone intégré","input_devices":["Microphone intégré"],"sample_rate":44100,"buffer_size":256},"detection":{"min_confidence":85,"fft_size":16384,"smoothing":50,"fs":44100,"fmin":20,"fmax":5000,"YIN_FMIN":20,"YIN_FMAX":5000,"f_c":8000,"U":1,"f0":440.0,"f1":880.0,"ecart":0.0,"B_db":0.0004,"B":0.0004,"B_est":0.00042},"tuning":{"a4_hz":440,"temperament":"Tempérament égal","temperaments":["Tempérament égal"],"stretch_cents":0},"motor":{"steps_per_revolution":200,"microsteps":16,"invert_direction":false,"steps_per_cent":3.2,"max_correction_cents":40,"max_speed":1000,"acceleration":500},"limits":{} },
   "pianos": [],
   "software_version": "1.0.0"
 }}
@@ -49,12 +49,17 @@ Poussé à la connexion et sur demande.
     {"n":2,"freq_hz":877.1,"amp":0.60,"share_pct":25},
     {"n":3,"freq_hz":null,"amp":0.00}
   ],
-  "input_level":0.42
+  "input_level":0.42,
+  "F0_yin":438.15,"F_fit":438.17,"B_est":0.00042,"B_fft":0.00040,"tau_f":100.35,
+  "f_fft":[438.2,877.1,1316.0],"f_yin":[438.1,876.9,1315.4]
 }}
 ```
 - `status` ∈ in_tune | flat | sharp | no_signal. `mode` ∈ listen | session.
 - `freq_hz` = null si le partiel n'est pas détecté.
 - Notes en solfège français (LA4, DO♯4, SI♭3).
+- Champs Python optionnels (si absents, l'app n'affiche pas la ligne) :
+  `F0_yin` (fondamentale YIN), `F_fit` (ajustement des partiels), `B_est`/`B_fft` (inharmonicité),
+  `tau_f` (retard YIN interpolé, échantillons), `f_fft[]`/`f_yin[]` (fréquences des partiels).
 
 ### system.status (1 Hz + changements)
 ```json

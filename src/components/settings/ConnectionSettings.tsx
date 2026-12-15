@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { RotateCcw } from "lucide-react";
 import { piService } from "@/lib/piService";
+import { discoverPi } from "@/lib/piDiscovery";
 import { useConnectionStore } from "@/stores/connectionStore";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { useToast } from "@/hooks/use-toast";
@@ -18,6 +19,26 @@ export function ConnectionSettings() {
   const [ip, setIp] = React.useState(local.ip);
   const [port, setPort] = React.useState(String(local.port));
   const [sim, setSim] = React.useState(piService.isSimulation());
+  const [scanning, setScanning] = React.useState(false);
+  const [scanPct, setScanPct] = React.useState(0);
+
+  const handleScan = async () => {
+    if (scanning) return;
+    setScanning(true);
+    setScanPct(0);
+    const found = await discoverPi(Number(port), local.ip, (t, total) => setScanPct(Math.round((t / total) * 100)));
+    setScanning(false);
+    if (found) {
+      setIp(found.host);
+      setLocal({ ip: found.host, port: found.port });
+      piService.setMode("real");
+      setSim(false);
+      piService.start();
+      toast({ title: "Raspberry Pi trouvé", description: found.host + " (" + found.latency_ms + " ms)" });
+    } else {
+      toast({ title: "Aucun Pi détecté", description: "Vérifiez que le Pi est allumé et sur le même réseau Wi-Fi.", variant: "destructive" });
+    }
+  };
 
   const dirty = ip !== local.ip || port !== String(local.port);
   const ipValid = IP_RE.test(ip.trim());
@@ -58,6 +79,18 @@ export function ConnectionSettings() {
             <span className={"absolute top-1 left-1 w-6 h-6 rounded-full bg-white transition-transform " + (sim && "translate-x-6")} />
           </button>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <Label>Détection automatique</Label>
+          <Button onClick={handleScan} variant="outline" className="h-9 rounded-full border-white/15 text-xs" disabled={sim || scanning}>
+            {scanning ? "Scan " + scanPct + "%" : "Rechercher le Pi"}
+          </Button>
+        </div>
+        <p className="text-[11px] text-gray-400">
+          Recherche le Pi par nom d'hôte (piano-tuner.local, raspberrypi.local) puis balaye le réseau. Le Bluetooth n'est pas accessible depuis une page web : la liaison passe par le Wi-Fi (IP).
+        </p>
       </div>
 
       <div className="space-y-2">

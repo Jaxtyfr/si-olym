@@ -21,6 +21,14 @@ export const tuningFrameSchema = z.object({
   mode: z.enum(['listen', 'session']),
   harmonics: z.array(harmonicSchema),
   input_level: z.number().min(0).max(1),
+  // Grandeurs brutes du Pi (noms Python). Optionnelles : si absentes, l'app ne les affiche pas.
+  F0_yin: z.number().optional(),       // fondamentale estimée par YIN (Hz)
+  F_fit: z.number().optional(),        // fondamentale par ajustement des partiels (Hz)
+  B_est: z.number().optional(),        // inharmonicité estimée
+  B_fft: z.number().optional(),        // inharmonicité FFT
+  tau_f: z.number().optional(),        // retard interpolé YIN (échantillons)
+  f_fft: z.array(z.number()).optional(), // fréquences des partiels FFT (Hz)
+  f_yin: z.array(z.number()).optional(), // fréquences des partiels YIN (Hz)
 });
 
 export const systemStatusSchema = z.object({
@@ -100,6 +108,20 @@ export const settingsStateSchema = z.object({
     min_confidence: z.number(),
     fft_size: z.number(),
     smoothing: z.number(),
+    // Variables du code Python (DSP côté Pi)
+    fs: z.number(),                    // fréquence d'échantillonnage (Hz)
+    fmin: z.number(),                  // YIN : fréquence min de recherche (Hz)
+    fmax: z.number(),                  // YIN : fréquence max de recherche (Hz)
+    YIN_FMIN: z.number(),              // limite basse YIN (Hz)
+    YIN_FMAX: z.number(),              // limite haute YIN (Hz)
+    f_c: z.number(),                   // coupure du passe-bas (Hz)
+    U: z.number().int(),               // facteur de suréchantillonnage
+    f0: z.number().optional(),         // fondamentale de référence (Hz)
+    f1: z.number().optional(),         // 2e composante de référence (Hz)
+    ecart: z.number().optional(),      // f1 - f0 (Hz)
+    B_db: z.number().optional(),       // inharmonicité base de données
+    B: z.number().optional(),          // inharmonicité modèle
+    B_est: z.number().optional(),      // inharmonicité estimée
   }),
   tuning: z.object({
     a4_hz: z.number(),

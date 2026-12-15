@@ -80,7 +80,7 @@ function handleMessage(type: string, payload: unknown) {
 }
 
 class PiService {
-  private mode: Mode = 'simulation';
+  private mode: Mode = 'real';
   private client: PiClient | null = null;
   private sim: SimServer | null = null;
 
